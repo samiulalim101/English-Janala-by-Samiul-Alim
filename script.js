@@ -1,3 +1,9 @@
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
+
 
 const createElements = (arr) => {
     const htmlElements = arr.map((el) => `<span class = "btn">${el}</span>`);
@@ -147,7 +153,7 @@ if(words.length == 0){
                 </button>
 
 
-                <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]">
+                <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]" onclick = "pronounceWord('${word.word}')">
                     <i class="fa-solid fa-volume"></i>
                 </button>
             </div>
